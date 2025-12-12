@@ -1,0 +1,1 @@
+I've converted the datasets into PDFs for easier access , so now you can just simply open the pdf and copy any sentence , and apply it in the projects output you'll get the prediction as real and fake
