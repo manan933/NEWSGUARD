@@ -30,7 +30,7 @@ import google.generativeai as genai  # Gemini SDK
 
 class DeepfakeTextDetectorGemini:
     def __init__(self, api_key, model_name="gemini-3-flash-preview"):
-        genai.configure(api_key=api_key)
+        genai.configure(_key=_key)
         self.model = genai.GenerativeModel(model_name)
 
     def predict_text(self, claim):
@@ -60,7 +60,7 @@ Claim:
             return "Error", 0.5, str(e)
 
 
-gemini_api_key = "AIzaSyCsX7x0zexXWht88Zg2CEQzpfxmA8_NTKM"
+gemini_api_key = ""
 text_detector = DeepfakeTextDetectorGemini(gemini_api_key)
 
 
