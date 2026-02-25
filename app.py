@@ -6,7 +6,7 @@ import re #regularexpression for text cleaning (removes unwanted charaacters ,et
 import nltk #deal with human language data,tokenize,remove stopwords
 from nltk.corpus import stopwords
 import tensorflow #deep learning framework
-from tensorflow.keras.models import load_model
+
 import imageio #reading and writing image data
 import numpy as np #numerical computing
 import tempfile #temporary files and directories
@@ -25,40 +25,44 @@ import streamlit as st
 import requests
 
 import streamlit as st
-from groq import Groq #import groq 
 
-class DeepfakeTextDetectorGroq: #custom python classsel
-    def __init__(self, api_key, model_name="Llama-3.3-70b-versatile"): #self refers to object of class,points what youre working on
-        self.client = Groq(api_key=api_key)
-        self.model = model_name #store client and model name in object
+import google.generativeai as genai  # Gemini SDK
 
-    def predict_text(self, claim): #claim is input text
+class DeepfakeTextDetectorGemini:
+    def __init__(self, api_key, model_name="gemini-3-flash-preview"):
+        genai.configure(api_key=api_key)
+        self.model = genai.GenerativeModel(model_name)
+
+    def predict_text(self, claim):
         try:
-            response = self.client.chat.completions.create( #method in grok to create chat style compleqtions
-                model=self.model,
-                messages=[
-                    {"role": "system", "content": "You are a fact-checking assistant."},
-                    {"role": "user", "content": claim}
-                ]
-            )
-            # Access content as an attribute
-            result = response.choices[0].message.content #0 is first choice,starting point
+            prompt = f"""
+You are a professional fact-checking assistant.
+Analyze the following claim and say whether it is true or false.
+Explain briefly.
+
+Claim:
+"{claim}"
+"""
+            response = self.model.generate_content(prompt)
+            result = response.text.strip()
+
             if "false" in result.lower() or "incorrect" in result.lower():
                 label = "FAKE"
             elif "true" in result.lower() or "correct" in result.lower():
                 label = "REAL"
             else:
                 label = "UNKNOWN"
-            
+
             confidence = 0.85 if label != "UNKNOWN" else 0.5
             return label, confidence, result
-        except Exception as e: #catch any error
+
+        except Exception as e:
             return "Error", 0.5, str(e)
 
 
+gemini_api_key = "AIzaSyCsX7x0zexXWht88Zg2CEQzpfxmA8_NTKM"
+text_detector = DeepfakeTextDetectorGemini(gemini_api_key)
 
-groq_api_key = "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"
-text_detector = DeepfakeTextDetectorGroq(groq_api_key)
 
 # ====================== Load Text Model ======================
 model = pickle.load(open("model.pkl", "rb"))
@@ -268,6 +272,12 @@ def search_newsapi(query):
         })
     return results if results else [{"info": "No related news articles found."}]
 
+
+st.set_page_config(
+    page_title="📰NEWSGUARD - your shield against misinformation",
+    page_icon="🛡️",
+    layout="wide"
+)
 # ======================
 # Streamlit UI
 # ======================
