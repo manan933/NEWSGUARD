@@ -1,0 +1,3 @@
+.venv/
+deepfake_image_model.h5/
+deepfake_image.h5/
