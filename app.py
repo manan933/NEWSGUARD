@@ -60,7 +60,7 @@ Claim:
             return "Error", 0.5, str(e)
 
 
-gemini_api_key = "AIzaSyCsX7x0zexXWht88Zg2CEQzpfxmA8_NTKM"
+gemini_api_key = ""
 text_detector = DeepfakeTextDetectorGemini(gemini_api_key)
 
 
@@ -220,7 +220,7 @@ def predict_news(text): #predicts if the news is real or fake
 # ======================
 # Google Fact Check
 # ======================
-GOOGLE_API_KEY = "AIzaSyAj5JHsDq_T9d2_wTIeo0vDsISOiA9uv_A"
+GOOGLE_API_KEY = ""
 
 def check_fact_google(query):
     url = f"https://factchecktools.googleapis.com/v1alpha1/claims:search?query={query}&key={GOOGLE_API_KEY}"
@@ -251,7 +251,7 @@ def check_fact_google(query):
 # ======================
 # NewsAPI
 # ======================
-NEWS_API_KEY = "f4397a4ca39f42d1b5223bfab5817f8c"
+NEWS_API_KEY = ""
 
 def search_newsapi(query):
     url = f"https://newsapi.org/v2/everything?q={query}&apiKey={NEWS_API_KEY}&language=en&sortBy=relevancy&pageSize=12"
